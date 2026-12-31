@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>افتحيها لما…</title>
+<meta name="claude:search" content="An Arabic “open when” love letters page. Six sealed envelopes, each for a different mood or moment, open into a long letter. A digital envelope gift.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffdbe4;--ink:#4d0f2e;--env:#fff5f7;--flap:#ffb9ca;--seal:#b3123f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b0a1b;--ink:#ffe6ec;--env:#4a1531;--flap:#6d2147;--seal:#ff5c83}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2b0a1b;--ink:#ffe6ec;--env:#4a1531;--flap:#6d2147;--seal:#ff5c83}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;text-align:center;padding:24px 16px;min-height:100vh}
+main{max-width:440px;margin:auto}
+h1{font:700 2.2rem/1.6 "Noto Sans Arabic",Tahoma,sans-serif}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.e{position:relative;height:150px;border:0;border-radius:10px;background:var(--env);color:var(--ink);font:700 1.1rem/1.5 Tajawal,Tahoma,sans-serif;padding:76px 8px 8px;cursor:pointer;overflow:hidden}
+.e::before{content:"";position:absolute;inset:0 0 auto;height:66px;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%)}
+.e::after{content:"♥";position:absolute;top:44px;left:50%;translate:-50%;width:34px;height:34px;border-radius:50%;background:var(--seal);color:#fff;line-height:34px}
+.e.read::after{content:"✓"}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#letter{display:none}
+#body{background:var(--env);border-radius:12px;padding:24px 18px;font:600 1.45rem/2.1 "Noto Sans Arabic",Tahoma,sans-serif;white-space:pre-line;margin:12px 0 18px}
+#back{font:700 1.05rem Tajawal,Tahoma,sans-serif;background:var(--seal);color:#fff;border:0;border-radius:999px;padding:11px 28px;cursor:pointer}
+#end{display:none;font:700 1.4rem/2 "Noto Sans Arabic",Tahoma,sans-serif;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <section id="home">
+    <h1>فطومه<br>افتحيها لما…</h1>
+    <div id="grid"></div>
+    <p id="end">خلصتي الظروف بس ما خلص كلامي<br>انتظري اللي جايك ♥</p>
+  </section>
+  <section id="letter">
+    <h1 id="title"></h1>
+    <div id="body"></div>
+    <button id="back">ارجعي للظروف</button>
+  </section>
+</main>
+<script>
+const D=[
+["تشتاقين لي",`فطوم
+اذا فتحتي هذا الظرف يعني اشتقتي لي
+وانا متاكد اني مشتاق لك اكثر
+اشتاق لصوتك لما تسولفين وتنسين شنو كنتي بتقولين
+اشتاق لضحكتك اللي تطلع فجاه وتغير يومي كله
+حتى سكوتك اشتاق له دامك معي على الخط
+لا تجلسين تشتاقين لحالك
+ارسلي لي كلمه وحده بس
+وانا اعرف الباقي واجيك`],
+["تزعلين مني",`فطومه
+ادري انك الحين تقولين ما ابي اقرا شي منه
+بس دامك فتحتي الظرف معناها قلبك لان شوي
+يمكن قلت شي ما قصدته
+ويمكن مزحت في وقت ما ينفع فيه المزح
+حقك علي
+ما ابي اكسب النقاش ابي اكسبك انتي
+قولي لي شنو ضايقك وبسمعك للاخر من غير ما اقاطعك
+لان زعلك ما يهون علي ابدا`],
+["ما يجيك نوم",`فطوم
+سكري عيونك شوي وتخيلي صوتي
+اليوم خلص بحلوه ومره
+واللي ما صار اليوم يصير بكره
+واذا راسك مليان افكار قسميها معي
+ما ابيك تشيلين شي لحالك
+تخيلي اني جنبك اسولف لك سوالف ما لها داعي
+لين تثقل عيونك
+وقبل ما تنامين تذكري ان فيه واحد يحبك مرا`],
+["تكونين متضايقه",`فطومه
+ما راح اقولك لا تتضايقين لان الضيقه ما تستاذن
+بس ابيك تعرفين انك مو لحالك
+ما يحتاج ترتبين كلامك ولا تبينين انك قويه قدامي
+قولي اللي في خاطرك مثل ما يطلع
+واذا ما ودك تتكلمين بجلس معك ساكت
+انتي مو ثقيله علي ولا عمرك كنتي
+وكل شي بيمر
+وانا ابي اكون معك وهو يمر`],
+["تشكين اني احبك",`فطوم
+شيلي هذا الشك من بالك
+انا اللي اعيد فويساتك واسمعها كانها اول مره
+وانا اللي افكر فيك بنص يومي بدون سبب
+يمكن ما اعرف اعبر مثلك
+وكلامك دايم احلى من كلامي
+بس اللي في قلبي لك اكبر من اللي اقدر اكتبه
+احبك برواقك وبزعلك وبدلعك
+واختارك كل مره`],
+["تدخل 2027",`فطومه
+سنه جديده وابي ابداها معك
+ابي اسمع منك اكثر
+وازعلك اقل
+واذا زعلتك اراضيك اسرع
+ابي نضحك لين توجعنا بطوننا
+وابي احلامك تصير وانا اول واحد يفرح لك
+ما ادري شنو مخبيه لنا السنه
+بس ادري مع مين ابي اعيشها
+كل سنه وانتي حبيبتي`]];
+const $=id=>document.getElementById(id);
+const read=new Set();
+D.forEach(([t,text],i)=>{
+  const b=document.createElement("button");
+  b.className="e";b.textContent="لما "+t;
+  b.onclick=()=>{
+    read.add(i);b.classList.add("read");
+    $("title").textContent="لما "+t;$("body").textContent=text;
+    $("home").style.display="none";$("letter").style.display="block";scrollTo(0,0);
+  };
+  $("grid").appendChild(b);
+});
+$("back").onclick=()=>{
+  $("letter").style.display="none";$("home").style.display="block";
+  if(read.size===D.length){$("end").style.display="block";$("end").scrollIntoView();}
+};
+</script>
+</body>
+</html>
